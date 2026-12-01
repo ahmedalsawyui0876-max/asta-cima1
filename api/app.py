@@ -13,7 +13,6 @@ HEADERS = {
     "X-Device-Name": "Samsung SM-S901B"
 }
 
-# المسار ده هو اللي هيتنادى من الـ HTML
 @app.route('/api/<action>', methods=['GET'])
 def proxy(action):
     params = request.args.to_dict()
@@ -24,3 +23,6 @@ def proxy(action):
         return jsonify(r.json())
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+# ⚠️ السطر ده هو اللي Vercel بيدور عليه
+application = app
